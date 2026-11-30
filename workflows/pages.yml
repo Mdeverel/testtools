@@ -1,4 +1,4 @@
-name: .github/Deploy PWA ke GitHub Pages
+name: ..github/workflows/pages.yml
 
 # Jalankan manual dari tab Actions setelah Settings > Pages > Source = "GitHub Actions"
 on:
