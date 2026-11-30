@@ -1,0 +1,8 @@
+{
+  "appId": "com.mdkratos.laundry",
+  "appName": "Laundry",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
