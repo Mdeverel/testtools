@@ -1,4 +1,4 @@
-name: .github/BUILD APK
+name: .github/workflows/build-apk.yml
 
 on:
   push:
