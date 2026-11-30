@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MD Kratos Management Laundry</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4caf6a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Laundry">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f5f7;--sf:#fff;--tx:#1f2a37;--mu:#6b7785;--bd:#e3e8ee;--gr:#4caf6a;--side:#fff;--ac:#2f9e5b;
+--c1:#c5e0cc;--c2:#c3cbee;--c3:#f5d0bf;--c4:#f4bfc2;--t1:#2e8b4e;--t2:#4f63d8;--t3:#e8704f;--t4:#e03e4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--sf:#1d232a;--tx:#e8edf2;--mu:#98a4b1;--bd:#2c343d;--side:#1d232a;--c1:#24402f;--c2:#2a3159;--c3:#4a3026;--c4:#4d2a2e;--t1:#6fd08e;--t2:#8e9eff;--t3:#ff9a7a;--t4:#ff7a86}}
+:root[data-theme="dark"]{--bg:#14181d;--sf:#1d232a;--tx:#e8edf2;--mu:#98a4b1;--bd:#2c343d;--side:#1d232a;--c1:#24402f;--c2:#2a3159;--c3:#4a3026;--c4:#4d2a2e;--t1:#6fd08e;--t2:#8e9eff;--t3:#ff9a7a;--t4:#ff7a86}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 "Nunito","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+header{background:var(--sf);border-bottom:1px solid var(--bd);height:56px;display:flex;align-items:center;padding:0 16px 0 0;flex:none}
+.logo{width:64px;height:56px;background:var(--gr);display:grid;place-items:center;color:#fff;font-size:26px}
+header h1{font-size:18px;font-weight:600;margin:0 16px}header .sp{flex:1}
+.user{display:flex;align-items:center;gap:10px}.av{width:32px;height:32px;border-radius:50%;background:#e8c9a9;display:grid;place-items:center;font-weight:700;color:#6b4a2b}
+.wrap{display:flex;flex:1;min-height:0}
+nav{width:84px;background:var(--side);border-right:1px solid var(--bd);overflow-y:auto;flex:none}
+nav button{all:unset;box-sizing:border-box;width:100%;padding:12px 4px;text-align:center;font-size:12px;cursor:pointer;color:var(--tx);display:block}
+nav button span{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{background:rgba(76,175,106,.14);color:var(--ac);border-left:3px solid var(--gr)}
+nav button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{flex:1;overflow:auto;padding:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi{border-radius:4px;padding:18px 8px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kpi i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;margin:0 auto 4px;font-style:normal;font-size:26px;color:#fff}
+.kpi b{display:block;font-size:34px;line-height:1.2}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.grid.two{grid-template-columns:1fr 1fr;margin-top:20px}
+h2{font-size:17px;font-weight:500;margin:0 0 8px}
+.card{background:var(--sf);border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:12px;min-height:250px}
+.card svg{width:100%;height:auto;display:block}
+.card text{fill:var(--mu);font-size:11px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mu);margin-top:6px}.leg i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:2px}
+table{width:100%;border-collapse:collapse;background:var(--sf);border-radius:4px;overflow:hidden}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:12px}
+.tbl{overflow-x:auto;box-shadow:0 1px 3px rgba(0,0,0,.12);border-radius:4px}
+.tag{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.s-Baru{background:var(--c2);color:var(--t2)}.s-Diproses{background:var(--c3);color:var(--t3)}.s-Selesai{background:var(--c1);color:var(--t1)}.s-Diantar{background:var(--c4);color:var(--t4)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select{padding:8px 10px;border:1px solid var(--bd);border-radius:4px;background:var(--sf);color:var(--tx);font:inherit}
+.btn{all:unset;box-sizing:border-box;background:var(--gr);color:#fff;padding:8px 14px;border-radius:4px;cursor:pointer;font-weight:600}
+.empty{padding:24px;text-align:center;color:var(--mu)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:50;overflow:auto;padding:16px}
+.paper{background:#fff;color:#000;width:300px;padding:16px;font:13px/1.5 "Courier New",monospace}.paper hr{border:0;border-top:1px dashed #000;margin:8px 0}
+@media (prefers-color-scheme:dark){input[type=date]{color-scheme:dark}}
+@media print{html,body{height:auto;display:block}body>*:not(#nota){display:none!important}#nota .ov{position:static;background:none;display:block;padding:0}.noprint{display:none!important}.paper{width:80mm;margin:0;padding:4mm}}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid,.grid.two{grid-template-columns:1fr}nav{width:64px}nav button{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🧺</div><h1>MD Kratos Management Laundry</h1><div class="sp"></div><div class="user"><span>Asrul</span><div class="av">A</div></div></header>
+<div class="wrap">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<div id="nota"></div>
+<script>
+let SV={"Cuci Kering":8000,"Cuci Setrika":10000,"Setrika":6000,"Dry Cleaning":25000,"Bed Cover":35000,"Cuci Satuan":15000};
+const ST=["Baru","Diproses","Selesai","Diantar"];
+const ld=x=>{const z=new Date(x.getTime()-x.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+const today=ld(new Date());
+const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return ld(x)};
+let orders=[];
+const total=o=>(o.harga!=null?o.harga:(SV[o.sv]||0))*o.kg;
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const PAL=["#e05a47","#e8a33d","#4f9be0","#6fd9b2","#a93bdc","#4caf6a","#d9467e","#7a8b99","#c2b92f","#2e6fb3","#8b5a2b","#3aa6a6"];
+const views=[["dash","📊","Dashboard"],["ord","🗒️","Pesanan"],["pick","📦","Penjemputan"],["del","🚚","Pengantaran"],["cus","👥","Pelanggan"],["svc","⚙️","Layanan"]];
+let view="dash";
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+function save(){try{localStorage.setItem("laundry-orders-v2",JSON.stringify(orders));localStorage.setItem("laundry-services",JSON.stringify(SV))}catch(e){}}
+try{const s=localStorage.getItem("laundry-orders-v2");if(s)orders=JSON.parse(s);const v=localStorage.getItem("laundry-services");if(v)SV=JSON.parse(v)}catch(e){}
+function drawNav(){nav.innerHTML=views.map(v=>`<button data-v="${v[0]}" class="${v[0]===view?"on":""}"><span>${v[1]}</span>${v[2]}</button>`).join("");
+nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()})}
+function barChart(data,color,label){const W=520,H=230,L=36,B=30,max=Math.max(1,...data.map(x=>x[1]));const step=Math.max(1,Math.ceil(max/4)),top=step*4,bw=(W-L-10)/data.length;
+let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">`;
+for(let i=0;i<=4;i++){const y=H-B-(H-B-10)*i/4;s+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${i*step>=1000?(i*step/1000)+"rb":i*step}</text>`}
+data.forEach((x,i)=>{const h=(H-B-10)*x[1]/top,xx=L+i*bw+bw*.2;s+=`<rect x="${xx}" y="${H-B-h}" width="${bw*.6}" height="${h}" fill="${color}"><title>${x[0]}: ${x[1]}</title></rect><text x="${xx+bw*.3}" y="${H-10}" text-anchor="middle">${x[0]}</text>`});
+return s+"</svg>"}
+function pie(data,donut){const sum=data.reduce((a,b)=>a+b[1],0)||1;let a=-Math.PI/2,s=`<svg viewBox="-110 -110 220 220">`;
+data.forEach((x,i)=>{const f=x[1]/sum,b=a+f*2*Math.PI;if(f>=.999){s+=`<circle r="100" fill="${PAL[i]}"/>`}else if(f>0){const l=f>.5?1:0;s+=`<path d="M0 0L${100*Math.cos(a)} ${100*Math.sin(a)}A100 100 0 ${l} 1 ${100*Math.cos(b)} ${100*Math.sin(b)}Z" fill="${PAL[i]}" stroke="var(--sf)" stroke-width="1"><title>${x[0]}: ${x[1]}</title></path>`}a=b});
+if(donut)s+=`<circle r="50" fill="var(--sf)"/>`;
+return s+"</svg>"+`<div class="leg">${data.map((x,i)=>`<span><i style="background:${PAL[i]}"></i>${x[0]} (${x[1]})</span>`).join("")}</div>`}
+function dash(){
+const m=today.slice(0,7),y=today.slice(0,4);
+const k=[["c1","t1","🚚",orders.filter(o=>o.ant&&o.est===today&&o.st!=="Diantar").length,"Antar Hari Ini"],
+["c2","t2","📥",orders.filter(o=>o.st==="Baru").length,"Pesanan Baru"],
+["c3","t3","🔗",orders.filter(o=>o.jemput&&o.st==="Baru").length,"Permintaan Jemput"],
+["c4","t4","⏰",orders.filter(o=>o.est===today&&o.st!=="Diantar").length,"Jatuh Tempo Hari Ini"]];
+const cnt=(list)=>Object.keys(SV).map(s=>[s,list.filter(o=>o.sv===s).length]).filter(x=>x[1]>0);
+const mo=orders.filter(o=>o.tgl.startsWith(m)),yo=orders.filter(o=>o.tgl.startsWith(y));
+const perSv=Object.keys(SV).map(s=>[s.split(" ").map(w=>w[0]=="C"&&w.length>3?"Cuci":w).join(" ").slice(0,12),orders.filter(o=>o.sv===s).length]);
+const inc=(f)=>Object.keys(SV).map(s=>[s.slice(0,10),mo.filter(o=>o.sv===s&&f(o)).reduce((a,o)=>a+total(o),0)]);
+return `<div class="kpis">${k.map(x=>`<div class="kpi" style="background:var(--${x[0]});color:var(--${x[1]})"><i style="background:var(--${x[1]})">${x[2]}</i><b>${x[3]}</b><span style="color:var(--tx)">${x[4]}</span></div>`).join("")}</div>
+<div class="grid"><div><h2>Layanan dan Jumlah Pesanan</h2><div class="card">${barChart(perSv,"#e2614f","Jumlah pesanan per layanan")}</div></div>
+<div><h2>Pesanan Bulan Ini</h2><div class="card">${pie(cnt(mo),false)}</div></div>
+<div><h2>Pesanan Tahun Ini</h2><div class="card">${pie(cnt(yo),true)}</div></div></div>
+<div class="grid two"><div><h2>Pendapatan Cuci per Kg Bulan Ini</h2><div class="card">${barChart(inc(o=>!["Dry Cleaning","Bed Cover","Cuci Satuan"].includes(o.sv)),"#ebb98c","Pendapatan reguler")}</div></div>
+<div><h2>Pendapatan Layanan Khusus Bulan Ini</h2><div class="card">${barChart(inc(o=>["Dry Cleaning","Bed Cover","Cuci Satuan"].includes(o.sv)),"#ee8f73","Pendapatan khusus")}</div></div></div>`}
+function table(rows,cols,actions){if(!rows.length)return `<div class="empty">Belum ada data. Tambahkan pesanan di menu Pesanan.</div>`;
+return `<div class="tbl"><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+const estIn=o=>`<input type="date" class="est" data-id="${o.id}" value="${o.est}" aria-label="Tanggal selesai ${o.id}">`;
+const tag=s=>`<span class="tag s-${s}">${s}</span>`;
+function stSel(o){return `<div style="display:flex;gap:6px;align-items:center"><select data-id="${o.id}" class="stsel" aria-label="Ubah status ${o.id}">${ST.map(s=>`<option ${s===o.st?"selected":""}>${s}</option>`).join("")}</select><button class="btn sv-btn" data-id="${o.id}" style="padding:8px 12px">Simpan</button><button class="btn dl-o" data-id="${o.id}" style="padding:8px 12px;background:var(--t4)">Hapus</button><button class="btn nt-btn" data-id="${o.id}" style="padding:8px 12px;background:#4f63d8">Nota</button></div>`}
+let q="";
+function ord(){const rows=orders.filter(o=>(o.id+o.cust+o.sv).toLowerCase().includes(q.toLowerCase())).slice().reverse();
+return `<h2>Pesanan</h2><form class="bar" id="f" onsubmit="return false">
+<input name="cust" placeholder="Nama pelanggan" required><input name="tel" placeholder="No. telepon">
+<select name="sv">${Object.keys(SV).map(s=>`<option>${s}</option>`).join("")}</select>
+<input name="kg" type="number" min="0.1" step="any" value="1" style="width:80px" aria-label="Berat atau jumlah">
+<select name="tipe"><option value="datang">Antar sendiri</option><option value="jemput">Jemput</option></select>
+<select name="kirim" aria-label="Pengambilan"><option value="ambil">Ambil sendiri</option><option value="antar">Diantar ke rumah</option></select>
+<input name="est" type="date" value="${d(2)}" required aria-label="Tanggal selesai"><button class="btn" id="add">Tambah pesanan</button></form>
+<div class="bar"><input id="q" placeholder="Cari pesanan" value="${q}"></div>
+${table(rows,[["No. Pesanan",o=>o.id],["Pelanggan",o=>o.cust],["Layanan",o=>o.sv],["Qty",o=>o.kg],["Total",o=>rp(total(o))],["Tgl Selesai",estIn],["Status",o=>tag(o.st)],["Ubah",stSel]])}`}
+function pick(){const r=orders.filter(o=>o.jemput);return `<h2>Penjemputan</h2>`+table(r,[["No.",o=>o.id],["Pelanggan",o=>o.cust],["Telepon",o=>o.tel],["Layanan",o=>o.sv],["Status",o=>tag(o.st)]])}
+function del(){const r=orders.filter(o=>o.ant);return `<h2>Pengantaran</h2>`+table(r,[["No.",o=>o.id],["Pelanggan",o=>o.cust],["Telepon",o=>o.tel],["Jadwal",estIn],["Status",o=>tag(o.st)],["Ubah",stSel]])}
+function cus(){const m={};orders.forEach(o=>{(m[o.cust]=m[o.cust]||{n:o.cust,t:o.tel,c:0,sum:0});m[o.cust].c++;m[o.cust].sum+=total(o)});
+return `<h2>Pelanggan</h2>`+table(Object.values(m).sort((a,b)=>b.sum-a.sum),[["Nama",c=>c.n],["Telepon",c=>c.t],["Jumlah pesanan",c=>c.c],["Total belanja",c=>rp(c.sum)]])}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function svc(){const k=Object.keys(SV);return `<h2>Pengaturan Layanan dan Harga</h2><form class="bar" id="sf" onsubmit="return false"><input name="nm" placeholder="Nama layanan baru" required><input name="hg" type="number" min="0" step="500" placeholder="Harga (Rp)" required><button class="btn" id="sadd">Tambah layanan</button></form>`+(k.length?`<div class="tbl"><table><thead><tr><th>Layanan</th><th>Harga per kg / satuan (Rp)</th><th></th></tr></thead><tbody>${k.map((n,i)=>`<tr><td>${esc(n)}</td><td><input class="pr" type="number" min="0" step="500" value="${SV[n]}" data-i="${i}" aria-label="Harga ${esc(n)}" style="width:140px"></td><td><button class="btn dl" data-i="${i}" style="background:var(--t4)">Hapus</button></td></tr>`).join("")}</tbody></table></div><p class="empty">Perubahan harga hanya berlaku untuk pesanan baru. Pesanan lama tetap memakai harga saat dibuat.</p>`:`<div class="empty">Belum ada layanan. Tambahkan layanan pertama Anda di atas.</div>`)}
+function nota(id){const o=orders.find(x=>x.id===id);if(!o)return;const h=o.harga!=null?o.harga:(SV[o.sv]||0);
+document.getElementById("nota").innerHTML=`<div class="ov"><div><div class="paper"><div style="text-align:center"><b style="font-size:16px">LAUNDRY</b><br>Nota Pesanan</div><hr><div>No: ${o.id}<br>Tgl: ${o.tgl}<br>Selesai: ${o.est}<br>Pelanggan: ${esc(o.cust)}<br>Telp: ${esc(o.tel)}</div><hr><div>${esc(o.sv)}<br>${o.kg} × ${rp(h)}<br><b>Total: ${rp(total(o))}</b></div><hr><div>${o.jemput?"Dijemput":"Antar sendiri"} / ${o.ant?"Diantar ke rumah":"Ambil sendiri"}<br>Status: ${o.st}</div><hr><div style="text-align:center">Terima kasih</div></div><div class="noprint" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px"><a class="btn" id="wa" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff">WhatsApp</a><button class="btn" id="sh" style="background:#4f63d8">Bagikan</button><button class="btn" id="cp" style="background:#6b7785">Salin teks</button><button class="btn" id="pr">Cetak</button><button class="btn" id="cl" style="background:#6b7785">Tutup</button></div></div></div>`;
+const tx=["*NOTA LAUNDRY*","No: "+o.id,"Tgl: "+o.tgl,"Pelanggan: "+o.cust,"Layanan: "+o.sv,o.kg+" x "+rp(h),"*Total: "+rp(total(o))+"*","Perkiraan selesai: "+o.est,"Status: "+o.st,"","Terima kasih"].join("\n");
+let p=(o.tel||"").replace(/\D/g,"");if(p.startsWith("0"))p="62"+p.slice(1);
+document.getElementById("wa").href="https://wa.me/"+(p.length>=9?p:"")+"?text="+encodeURIComponent(tx);
+if(!navigator.share)document.getElementById("sh").style.display="none";
+document.getElementById("sh").onclick=async()=>{try{await navigator.share({text:tx})}catch(e){}};
+document.getElementById("cp").onclick=async()=>{const b=document.getElementById("cp");try{await navigator.clipboard.writeText(tx);b.textContent="Tersalin"}catch(e){b.textContent="Gagal menyalin"}};
+document.getElementById("cl").onclick=()=>{document.getElementById("nota").innerHTML=""};
+document.getElementById("pr").onclick=()=>{try{window.print()}catch(e){}}}
+function render(){drawNav();main.innerHTML={dash,ord,pick,del,cus,svc}[view]();
+main.querySelectorAll(".sv-btn").forEach(b=>b.onclick=()=>{const s=main.querySelector('.stsel[data-id="'+b.dataset.id+'"]');orders.find(o=>o.id===b.dataset.id).st=s.value;save();render()});
+main.querySelectorAll(".dl-o").forEach(b=>{b.onblur=()=>{b.textContent="Hapus";b.dataset.c=""};b.onclick=()=>{if(b.dataset.c){orders=orders.filter(o=>o.id!==b.dataset.id);save();render()}else{b.dataset.c="1";b.textContent="Yakin hapus?"}}});
+main.querySelectorAll(".pr").forEach(i=>i.onchange=()=>{const n=Object.keys(SV)[i.dataset.i];SV[n]=Math.max(0,+i.value||0);save();render()});
+main.querySelectorAll(".dl").forEach(b=>b.onclick=()=>{delete SV[Object.keys(SV)[b.dataset.i]];save();render()});
+main.querySelectorAll(".est").forEach(i=>i.onchange=()=>{if(!i.value)return;orders.find(o=>o.id===i.dataset.id).est=i.value;save();render()});
+main.querySelectorAll(".nt-btn").forEach(b=>b.onclick=()=>nota(b.dataset.id));
+const sf=document.getElementById("sf");if(sf)document.getElementById("sadd").onclick=()=>{if(!sf.reportValidity())return;const v=new FormData(sf);const nm=v.get("nm").trim(),ni=sf.elements.nm;if(!nm||SV[nm]!==undefined){ni.setCustomValidity(nm?"Nama layanan sudah ada":"Nama tidak boleh kosong");ni.reportValidity();ni.oninput=()=>ni.setCustomValidity("");return}SV[nm]=+v.get("hg");save();render()};
+const f=document.getElementById("f");if(f){document.getElementById("add").onclick=()=>{if(!f.reportValidity()||!f.elements.sv.value)return;const v=new FormData(f);
+const n="LD-"+(1001+orders.reduce((m,o)=>Math.max(m,+o.id.slice(3)-1000),0));orders.push({id:n,cust:v.get("cust"),tel:v.get("tel")||"-",sv:v.get("sv"),harga:SV[v.get("sv")],kg:+v.get("kg"),st:"Baru",tgl:today,est:v.get("est")||d(2),ant:v.get("kirim")==="antar",jemput:v.get("tipe")==="jemput"});save();render()};
+const qi=document.getElementById("q");qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;render();const n=document.getElementById("q");n.focus();n.setSelectionRange(p,p)}}}
+render();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
